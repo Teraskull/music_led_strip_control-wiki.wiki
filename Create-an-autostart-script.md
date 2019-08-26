@@ -51,4 +51,4 @@ To add the script into the autostart enter:
 `sudo update-rc.d mlsc defaults`  
 
 If you want to remove the script you can enter:  
-sudo update-rc.d -f mlsc remove  
+`sudo update-rc.d -f mlsc remove`
