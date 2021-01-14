@@ -1,7 +1,10 @@
-# Installation Guide
+# **STILL IN PROGRESS**
 
 This installation guide will help you to install your own MLSC on your Raspberry Pi.
 ## Overview
+
+
+
 1. **Install Server**
     1. Install Rasbian lite and configure it
     2. Download and install dependencies
