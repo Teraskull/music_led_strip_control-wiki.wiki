@@ -8,8 +8,8 @@ This installation guide will help you to install your own MLSC on your Raspberry
     3. Install Music LED Strip Control
     4. Configure Music LED Strip Control
     5. Add MLSC to the autostart.
-2. **Install Client**
-    1. Raspberry Pi Client
+2. **Install Client/Output**
+    1. Local Raspberry Pi for Output
     2. ESP8266 Client
 
 
