@@ -1,4 +1,4 @@
-# **STILL IN PROGRESS**
+# **STILL IN PROGRESS!!!! DO NOT USE!!!!**
 
 ![Scheme_01](https://user-images.githubusercontent.com/7833146/104626409-2aea1880-5696-11eb-925f-932f51b6d511.png)
 
@@ -29,6 +29,7 @@ I used a fresh installation of "Raspberry Pi OS Lite" 2021 11th January with the
 2. **Install Audio Driver**  
 `sudo apt-get install libatlas-base-dev`  
 `sudo apt-get install portaudio19-dev` 
+
 2. **Install python**   
 `sudo apt-get install python3`
 3. **Install all python libraries. I use pip for most packages:**  
@@ -64,11 +65,11 @@ Now move inside the python folder and install the python package:
   
 
 ## ii. Setup microphone 
-Please plug-in your microphone.  
-	Create/edit `/etc/asound.conf`  
-	`sudo nano /etc/asound.conf`  
-	Set the file to the following text
-	```
+Please plug-in your microphone.    
+Create/edit `/etc/asound.conf`  
+`sudo nano /etc/asound.conf`  
+Set the file to the following text  
+
 	pcm.!default {
 	    type hw
 	    card 1
@@ -77,7 +78,7 @@ Please plug-in your microphone.
 	    type hw
 	    card 1
 	}
-	```
+
 You can save changes by pressing "Ctrl+X", "Y" and "Enter".  
 Next, set the USB device to as the default device by editing  `/usr/share/alsa/alsa.conf`  
 	
