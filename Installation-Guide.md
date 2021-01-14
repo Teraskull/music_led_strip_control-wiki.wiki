@@ -1,5 +1,7 @@
 # **STILL IN PROGRESS**
 
+![Scheme_01](https://user-images.githubusercontent.com/7833146/104626409-2aea1880-5696-11eb-925f-932f51b6d511.png)
+
 This installation guide will help you to install your own MLSC on your Raspberry Pi.
 ## Overview
 
