@@ -5,12 +5,10 @@
 This installation guide will help you to install your own MLSC on your Raspberry Pi.
 ## Overview
 
-
-
 1. **Install Server**
     1. Download and install dependencies
     2. Setup Microphone
-    3. Install Music LED Strip Control
+    3. Install Music LED Strip Controller (MLSC)
     4. Configure Music LED Strip Control
     5. Add MLSC to the autostart.
 2. **Install Client/Output**
@@ -21,9 +19,10 @@ This installation guide will help you to install your own MLSC on your Raspberry
 ***
 
 # 1. Install Server
-## Download and install dependencies
+## i. Download and install dependencies
 ### Preconditions
 I used a fresh installation of "Raspberry Pi OS Lite" 2021 11th January with the Kernel version 5.4. The hostname and password were changed and SSH was activated to connect it via Putty.
+### Let's start
 1. **Update the libraries:**  
 `sudo apt-get update`  
 `sudo apt-get upgrade`  
@@ -62,7 +61,10 @@ The Terminal output should look like this:
 Now move inside the python folder and install the python package:  
 `cd python`  
 `sudo python3 setup.py install`  
-6. Setup microphone  
+  
+
+## ii. Setup microphone 
+Please plug-in your microphone.  
 	Create/edit `/etc/asound.conf`  
 	`sudo nano /etc/asound.conf`  
 	Set the file to the following text
@@ -76,20 +78,115 @@ Now move inside the python folder and install the python package:
 	    card 1
 	}
 	```
-	You can save changes by pressing "Ctrl+X", "Y" and "Enter".  
-	Next, set the USB device to as the default device by editing  `/usr/share/alsa/alsa.conf`
-	```
-	sudo nano /usr/share/alsa/alsa.conf
-	```
+You can save changes by pressing "Ctrl+X", "Y" and "Enter".  
+Next, set the USB device to as the default device by editing  `/usr/share/alsa/alsa.conf`  
+	
+`sudo nano /usr/share/alsa/alsa.conf`
+	
 
-	Change
+Enable the Default Card.  
+Change  
 
-	```
+	
 	defaults.ctl.card 0
 	defaults.pcm.card 0
-	```
-	To
-	```
+	
+To  
+
+	
 	defaults.ctl.card 1
 	defaults.pcm.card 1
-	```
+	  
+
+Disable unused interfaces  
+And Change:  
+
+	
+	#
+	#  PCM interface
+	#
+
+	# redirect to load-on-demand extended pcm definitions
+	pcm.cards cards.pcm
+	
+	pcm.default cards.pcm.default
+	pcm.sysdefault cards.pcm.default
+	pcm.front cards.pcm.front
+	pcm.rear cards.pcm.rear
+	pcm.center_lfe cards.pcm.center_lfe
+	pcm.side cards.pcm.side
+	pcm.surround21 cards.pcm.surround21
+	pcm.surround40 cards.pcm.surround40
+	pcm.surround41 cards.pcm.surround41
+	pcm.surround50 cards.pcm.surround50
+	pcm.surround51 cards.pcm.surround51
+	pcm.surround71 cards.pcm.surround71
+	pcm.iec958 cards.pcm.iec958
+	pcm.spdif iec958
+	pcm.hdmi cards.pcm.hdmi
+	pcm.dmix cards.pcm.dmix
+	pcm.dsnoop cards.pcm.dsnoop
+	pcm.modem cards.pcm.modem
+	pcm.phoneline cards.pcm.phoneline
+	
+
+To  
+
+	
+	#
+	#  PCM interface
+	#
+	
+	# redirect to load-on-demand extended pcm definitions
+	pcm.cards cards.pcm
+	
+	pcm.default cards.pcm.default
+	pcm.sysdefault cards.pcm.default
+	#pcm.front cards.pcm.front
+	#pcm.rear cards.pcm.rear
+	#pcm.center_lfe cards.pcm.center_lfe
+	#pcm.side cards.pcm.side
+	#pcm.surround21 cards.pcm.surround21
+	#pcm.surround40 cards.pcm.surround40
+	#pcm.surround41 cards.pcm.surround41
+	#pcm.surround50 cards.pcm.surround50
+	#pcm.surround51 cards.pcm.surround51
+	#pcm.surround71 cards.pcm.surround71
+	#pcm.iec958 cards.pcm.iec958
+	#pcm.spdif iec958
+	#pcm.hdmi cards.pcm.hdmi
+	#pcm.dmix cards.pcm.dmix
+	#pcm.dsnoop cards.pcm.dsnoop
+	#pcm.modem cards.pcm.modem
+	#pcm.phoneline cards.pcm.phoneline
+	
+
+
+
+## iii. Install Music LED Strip Controller (MLSC)
+Move the the `/share` folder with:  
+`cd /share`  
+Clone the repository:  
+`sudo git clone https://github.com/TobKra96/music_led_strip_control.git`  
+
+## iv. Configure Music LED Strip Control
+All dependencies should be installed and the MLSC program was downloaded from git. Now we can execute the program and configure the main settings.
+Navigate to the server folder by:  
+`/share/music_led_strip_control/server`  
+Start the program manually with:  
+`sudo python3 main.py`  
+You will get a terminal output like this:  
+![image](https://user-images.githubusercontent.com/7833146/104637419-0d707b00-56a5-11eb-834f-7f3f94d58e0d.png)
+The error we saw is caused by the missing microphone config.
+We see:
+
+	Found the following audio sources:
+	2 - USB PnP Audio Device: Audio (hw:2,0) - 44100.0
+	********************************************************
+	*                      Error                           *
+	********************************************************
+	Could not find the mic with the id: 0
+	Use the first mic as fallback.
+	Please change the id of the mic inside the config.
+	Selected ID: 2
+	Use 2 - USB PnP Audio Device: Audio (hw:2,0) - 44100.0
