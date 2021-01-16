@@ -1,6 +1,6 @@
 # **STILL IN PROGRESS!!!! DO NOT USE!!!!**
 
-![Scheme_01](https://user-images.githubusercontent.com/7833146/104626409-2aea1880-5696-11eb-925f-932f51b6d511.png)
+![Scheme_02](https://user-images.githubusercontent.com/7833146/104821835-ee0d5580-583e-11eb-8ed7-fbfc4f15a1a1.png)
 
 This installation guide will help you to install your own MLSC on your Raspberry Pi.
 ## Overview
@@ -199,7 +199,7 @@ This console output means, it found two audio inputs with the ids 1 and 2. 1 is 
 We want to use "2 - default - 44100.0" as input device.  
 
 Keep the program running and open a web-browser on a device in the same network.  
-Enter `http://<IP_OF_RASPBERRY_PI>` replace <IP_OF_RASPBERRY_PI> with the IP or host name of the raspberry pi.  
+Enter `http://<IP_OF_RASPBERRY_PI>` replace <IP_OF_RASPBERRY_PI> with the IP or hostname of the raspberry pi.  
 The Dashboard should appear. Select the General Settings in the navigation bar.  
 ![image](https://user-images.githubusercontent.com/7833146/104820976-e5198580-5838-11eb-96b4-1ae27904d872.png)  
 
@@ -210,3 +210,87 @@ Change it to the matching entry, we saw in the console output. "2 - default - 44
 Press save ![image](https://user-images.githubusercontent.com/7833146/104821139-278f9200-583a-11eb-8dcd-123805e5b44f.png) and the entries should be applied.  
 ![image](https://user-images.githubusercontent.com/7833146/104821178-5e65a800-583a-11eb-8cba-8ccbc2634dc0.png)  
 Restart the program by pressing "CTRL+C" and restart it with `sudo python3 main.py`. The error should be dissapeard and the program selects the input device with the id 2.
+
+## v. Add MLSC to the autostart.
+You can easily create an autostart script for the program. Every time you start the raspberry pi, the program will run.
+Stop MLSC if it still running.  
+
+Create the autostart script:
+`sudo nano /etc/init.d/mlsc`
+
+Paste the following script and change the location of mlsc if neccessarry (/share/music_led_strip_control/server):
+
+```
+#! /bin/sh
+### BEGIN INIT INFO
+# Provides: mlsc
+# Required-Start: $syslog
+# Required-Stop: $syslog
+# Default-Start: 2 3 4 5
+# Default-Stop: 0 1 6
+# Short-Description: Music LED Strip Control
+# Description:
+### END INIT INFO
+ 
+case "$1" in
+    start)
+        echo "Start Music LED Strip Control"
+		cd /share/music_led_strip_control/server
+        sudo python3 main.py
+        ;;
+    stop)
+        echo "MLSC will be stopped"
+        # Stop program
+        sudo killall python3
+        ;;
+    *)
+        echo "User: /etc/init.d/mlsc {start|stop}"
+        exit 1
+        ;;
+esac
+ 
+exit 0
+```
+
+Change the rights of the script  
+`sudo chmod 755 /etc/init.d/mlsc`  
+
+Now you can test the script with:  
+`sudo /etc/init.d/mlsc start`  
+The server should start.  
+
+You can stop the script with:  
+`sudo /etc/init.d/mlsc stop`  
+
+To add the script into the autostart enter:  
+`sudo update-rc.d mlsc defaults`  
+
+If you want to remove the script you can enter:  
+`sudo update-rc.d -f mlsc remove`  
+
+
+***
+# 2. Install Client/Output
+## i. Local Raspberry Pi for Output
+
+![Scheme_03](https://user-images.githubusercontent.com/7833146/104821877-3a589580-583f-11eb-93a9-90d5ffd603d3.png)  
+ 
+### Wiring
+The LED Strip, the Power Supply for the LED Strip, and the Raspberry Pi have to share the same GND. This is important for the signal.
+Connect all three ground connections together (Black wire in the scheme).
+The signal data cable will be connected between the Raspberry PI and the LED Strip.
+Use a resistor or potentiometer to reduce the Signal Ringing (see [Wikipedia Signal Ringing](https://en.wikipedia.org/wiki/Ringing_(signal))).
+The value of the resistor depends on the cable quality and the signal cable length. It will be between 120 Ohm and 220 Ohm. I would recommend to use a potentiometer and adjust the resistance on the fly.
+
+### Pinout Raspberry Pi 
+Use the following Pinout on the Rasberry Pi:
+![Pinout_RaspberryPi](https://user-images.githubusercontent.com/7833146/104822188-0b432380-5841-11eb-9c80-5121b79d7273.png)  
+Pin 6: Ground Pin for the ground cable.  
+Pin 40 (GPIO 21): Data Pin for the data cable.   
+
+### Add output in MLSC
+Start MLSC and open the web interface: `http://<IP_OF_RASPBERRY_PI>` replace <IP_OF_RASPBERRY_PI> with the IP or hostname of the raspberry pi.  
+Switch to the Device Settings:  
+![image](https://user-images.githubusercontent.com/7833146/104822277-a76d2a80-5841-11eb-9a9f-4a854f3be5d1.png)  
+Create a new device:  
+![image](https://user-images.githubusercontent.com/7833146/104822297-c1a70880-5841-11eb-9e8e-76dc5bb1022f.png)  
