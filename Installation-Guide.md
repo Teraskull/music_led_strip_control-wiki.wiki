@@ -316,4 +316,6 @@ Now you can switch back to the Dashboard and select an effect. The LED strip sho
 * Potentiometer 0-1k Ohm
 * TONOR Conference Microphone. You can use every Linux compatible USB Microphone or USB Soundcard with a connected microphone.
 
-![RaspberryPiExample](https://user-images.githubusercontent.com/7833146/104823263-3c275680-5849-11eb-861e-a7e0822e9189.png)
+![RaspberryPiExample~1](https://user-images.githubusercontent.com/7833146/104823306-8d374a80-5849-11eb-9379-0aecb3522cbe.jpg)
+
+
