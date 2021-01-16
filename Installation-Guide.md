@@ -294,3 +294,17 @@ Switch to the Device Settings:
 ![image](https://user-images.githubusercontent.com/7833146/104822277-a76d2a80-5841-11eb-9a9f-4a854f3be5d1.png)  
 Create a new device:  
 ![image](https://user-images.githubusercontent.com/7833146/104822297-c1a70880-5841-11eb-9e8e-76dc5bb1022f.png)  
+
+Now enter the following changes:  
+![image](https://user-images.githubusercontent.com/7833146/104822377-38dc9c80-5842-11eb-8a34-06ba5139ec40.png)  
+1. Switch to the newly created device. It should appear as "Default Device".
+2. Enter a name for the device.
+3. Set the max FPS. More FPS cause higher CPU usage. I would recommend using 60 frames per second.
+4. Enter the LED count.
+5. Define the mid of the LED Strip. If you use your LED strip around a corner, you can enter the number of LEDs before the corner.
+6. Select as "Used Output Type" "Output Raspberry Pi".
+7. Adjust the brightness of the LEDs.
+8. The GPIO Pin. Use GPIO 21.
+9. Save the changes.
+
+Now you can switch back to the Dashboard and select an effect. The LED strip should start to shine.
