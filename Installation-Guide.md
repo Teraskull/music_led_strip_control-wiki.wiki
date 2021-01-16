@@ -284,8 +284,8 @@ The value of the resistor depends on the cable quality and the signal cable leng
 
 ### Pinout Raspberry Pi 
 Use the following Pinout on the Rasberry Pi:
-![Pinout_RaspberryPi](https://user-images.githubusercontent.com/7833146/104822188-0b432380-5841-11eb-9c80-5121b79d7273.png)  
-Pin 6: Ground Pin for the ground cable.  
+![Pinout_RaspberryPi](https://user-images.githubusercontent.com/7833146/104822701-c7eab400-5844-11eb-9878-fa6644b1a6d0.png)  
+Pin 34: Ground Pin for the ground cable.  
 Pin 40 (GPIO 21): Data Pin for the data cable.   
 
 ### Add output in MLSC
@@ -308,3 +308,12 @@ Now enter the following changes:
 9. Save the changes.
 
 Now you can switch back to the Dashboard and select an effect. The LED strip should start to shine.
+
+### Example with a WS2815 LED Strip
+* Raspberry Pi 4
+* WS2815 with 144 LED/m
+* Power Supply with 12V 10A. Minimum needed current: 144 LEDs * 15mA = 2,16A --> 5A is the next common power supply with 12V.
+* Potentiometer 0-1k Ohm
+* TONOR Conference Microphone. You can use every Linux compatible USB Microphone or USB Soundcard with a connected microphone.
+
+![RaspberryPiExample](https://user-images.githubusercontent.com/7833146/104823263-3c275680-5849-11eb-861e-a7e0822e9189.png)
