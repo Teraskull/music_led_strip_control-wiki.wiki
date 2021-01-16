@@ -172,22 +172,41 @@ Clone the repository:
 
 ## iv. Configure Music LED Strip Control
 All dependencies should be installed and the MLSC program was downloaded from git. Now we can execute the program and configure the main settings.
-Navigate to the server folder by:  
-`/share/music_led_strip_control/server`  
+Navigate to the server folder with:  
+`cd /share/music_led_strip_control/server`  
 Start the program manually with:  
 `sudo python3 main.py`  
 You will get a terminal output like this:  
-![image](https://user-images.githubusercontent.com/7833146/104637419-0d707b00-56a5-11eb-834f-7f3f94d58e0d.png)
-The error we saw is caused by the missing microphone config.
-We see:
+![image](https://user-images.githubusercontent.com/7833146/104820800-a46d3c80-5837-11eb-8ccd-8e851aeae65c.png)  
+
+The error we saw is caused by the missing microphone config.  
+We see:  
 
 	Found the following audio sources:
-	2 - USB PnP Audio Device: Audio (hw:2,0) - 44100.0
+	1 - USB PnP Audio Device: Audio (hw:1,0) - 44100.0
+	2 - default - 44100.0
 	********************************************************
 	*                      Error                           *
 	********************************************************
 	Could not find the mic with the id: 0
 	Use the first mic as fallback.
 	Please change the id of the mic inside the config.
-	Selected ID: 2
-	Use 2 - USB PnP Audio Device: Audio (hw:2,0) - 44100.0
+	Selected ID: 1
+	Use 1 - USB PnP Audio Device: Audio (hw:1,0) - 44100.0
+	Start open Audio stream
+
+This console output means, it found two audio inputs with the ids 1 and 2. 1 is the USB Audio Device and 2 is the default audio device.  
+We want to use "2 - default - 44100.0" as input device.  
+
+Keep the program running and open a web-browser on a device in the same network.  
+Enter `http://<IP_OF_RASPBERRY_PI>` replace <IP_OF_RASPBERRY_PI> with the IP or host name of the raspberry pi.  
+The Dashboard should appear. Select the General Settings in the navigation bar.  
+![image](https://user-images.githubusercontent.com/7833146/104820976-e5198580-5838-11eb-96b4-1ae27904d872.png)  
+
+Now you should see the General Settings with "Audio Source ID" and "Default Sample Rate".  
+![image](https://user-images.githubusercontent.com/7833146/104821070-9e785b00-5839-11eb-91e6-b43eaa691400.png)  
+Change it to the matching entry, we saw in the console output. "2 - default - 44100.0"  
+--> Audio Source ID = 2 and Default Sample Rate = 44100  
+Press save ![image](https://user-images.githubusercontent.com/7833146/104821139-278f9200-583a-11eb-8dcd-123805e5b44f.png) and the entries should be applied.  
+![image](https://user-images.githubusercontent.com/7833146/104821178-5e65a800-583a-11eb-8cba-8ccbc2634dc0.png)  
+Restart the program by pressing "CTRL+C" and restart it with `sudo python3 main.py`. The error should be dissapeard and the program selects the input device with the id 2.
