@@ -161,7 +161,7 @@ To
 	#pcm.modem cards.pcm.modem
 	#pcm.phoneline cards.pcm.phoneline
 	
-
+Now reboot.
 
 
 ## iii. Install Music LED Strip Controller (MLSC)
@@ -283,10 +283,10 @@ Use a resistor or potentiometer to reduce the Signal Ringing (see [Wikipedia Sig
 The value of the resistor depends on the cable quality and the signal cable length. It will be between 120 Ohm and 220 Ohm. I would recommend to use a potentiometer and adjust the resistance on the fly.
 
 ### Pinout Raspberry Pi 
-Use the following Pinout on the Rasberry Pi:
-![Pinout_RaspberryPi](https://user-images.githubusercontent.com/7833146/104822701-c7eab400-5844-11eb-9878-fa6644b1a6d0.png)  
+Use the following Pinout on the Rasberry Pi:  
+![Pinout_RaspberryPi](https://user-images.githubusercontent.com/7833146/105534645-15a46800-5cee-11eb-8904-82cc2ec8fd91.png)  
 Pin 34: Ground Pin for the ground cable.  
-Pin 40 (GPIO 21): Data Pin for the data cable.   
+Pin 12 (GPIO 18): Data Pin for the data cable.   
 
 ### Add output in MLSC
 Start MLSC and open the web interface: `http://<IP_OF_RASPBERRY_PI>` replace <IP_OF_RASPBERRY_PI> with the IP or hostname of the raspberry pi.  
@@ -296,7 +296,7 @@ Create a new device:
 ![image](https://user-images.githubusercontent.com/7833146/104822297-c1a70880-5841-11eb-9e8e-76dc5bb1022f.png)  
 
 Now enter the following changes:  
-![image](https://user-images.githubusercontent.com/7833146/104822377-38dc9c80-5842-11eb-8a34-06ba5139ec40.png)  
+![image](https://user-images.githubusercontent.com/7833146/105535324-0bcf3480-5cef-11eb-912c-7d3123df02ae.png)  
 1. Switch to the newly created device. It should appear as "Default Device".
 2. Enter a name for the device.
 3. Set the max FPS. More FPS cause higher CPU usage. I would recommend using 60 frames per second.
@@ -304,7 +304,7 @@ Now enter the following changes:
 5. Define the mid of the LED Strip. If you use your LED strip around a corner, you can enter the number of LEDs before the corner.
 6. Select as "Used Output Type" "Output Raspberry Pi".
 7. Adjust the brightness of the LEDs.
-8. The GPIO Pin. Use GPIO 21.
+8. The GPIO Pin. Use GPIO 18.
 9. Save the changes.
 
 Now you can switch back to the Dashboard and select an effect. The LED strip should start to shine.
@@ -313,9 +313,81 @@ Now you can switch back to the Dashboard and select an effect. The LED strip sho
 * Raspberry Pi 4
 * WS2815 with 144 LED/m
 * Power Supply with 12V 10A. Minimum needed current: 144 LEDs * 15mA = 2,16A --> 5A is the next common power supply with 12V.
-* Potentiometer 0-1k Ohm
+* Potentiometer 0-2k Ohm
 * TONOR Conference Microphone. You can use every Linux compatible USB Microphone or USB Soundcard with a connected microphone.
 
-![RaspberryPiExample~1](https://user-images.githubusercontent.com/7833146/104823306-8d374a80-5849-11eb-9379-0aecb3522cbe.jpg)
+![RaspberryPiExample~2](https://user-images.githubusercontent.com/7833146/105534965-88adde80-5cee-11eb-980e-525cf88ca1da.jpg)  
 
+## ESP8266 Client
+Use an ESP8266 as a client. The Raspberry Pi will work as a server.  
+![Scheme_04](https://user-images.githubusercontent.com/7833146/105535724-839d5f00-5cef-11eb-8af6-dafa4ee76826.png)
 
+### Concept
+For the Server and Client Architecture, we will create our own Wifi Access Point on the Raspberry Pi. This LED Wifi Network will be used for the LED Output data, which will be received by the ESP8266 clients. The Web Interface can be accessed by default Home Network via Ethernet (LAN Port with cable).  
+![Scheme_05](https://user-images.githubusercontent.com/7833146/105537371-1fc86580-5cf2-11eb-9f50-824f7b4a2238.png)  
+
+### Setup the Raspberry Pi
+We start with the installation of the Accesspoint. It contains hostapd (the Access Point Software), dnsmasq (the DNS Server/Cache and DHCP Server) and dhcpcd (the DHCP Client).  
+
+**Update the libraries:**  
+`sudo apt-get update`  
+`sudo apt-get upgrade`  
+
+**Install the packages**  
+`sudo apt install dnsmasq hostapd`  
+
+**Configure the packages**  
+We start with the dhcp settings.  
+Open/create the following file:  
+`sudo nano /etc/dhcpcd.conf`  
+Paste the following content to the end of the file:  
+
+	interface wlan0
+	static ip_address=172.24.26.1/24
+
+It should look like this:  
+![image](https://user-images.githubusercontent.com/7833146/105538866-57381180-5cf4-11eb-9e84-1a9e9b11d274.png)  
+
+In this file, we set the static IP address of the interface `wlan0`. You can choose your own static IP address.  
+Confirm the changes with "Ctrl+X", "Y" and "Enter".  
+
+Restart the DHCP Client Service:  
+`sudo systemctl restart dhcpcd`  
+
+We want to check if the wlan0 interface is available. Enter the following command:  
+`ip l`  
+You should see something like this:  
+![image](https://user-images.githubusercontent.com/7833146/105539159-b564f480-5cf4-11eb-9360-b1b6616e0436.png)  
+
+Now we continue with the DNS Server. Backup the current configuration:  
+`sudo mv /etc/dnsmasq.conf /etc/dnsmasq.conf.bak`  
+Create a new config file:  
+`sudo nano /etc/dnsmasq.conf`  
+Enter the following lines:  
+
+	# Activate the DHCP-Server for the Wifi-Interface
+	interface=wlan0
+	
+	# DHCP-Server not active for Ethernet Network
+	no-dhcp-interface=eth0
+	
+	# IPv4 Address Scope and Lease-Time
+	dhcp-range=172.24.26.0,172.24.26.255,255.255.255.0,24h
+	
+	# DNS
+	dhcp-option=option:dns-server,172.24.26.1
+
+Change the IP address if needed. Ensure it matches with the static IP you set before.  
+You can check the config with:  
+`dnsmasq --test -C /etc/dnsmasq.conf`  
+It should return "dnsmasq: syntax check OK."  
+Restart DNSMASQ:  
+`sudo systemctl restart dnsmasq`  
+Show the status of dnsmasq:  
+`sudo systemctl status dnsmasq`  
+We will see something like this:  
+![image](https://user-images.githubusercontent.com/7833146/105540538-a54e1480-5cf6-11eb-8f8d-65cfa689e451.png)  
+It will be active and there should be no error.  
+
+The service should start with the system start:  
+`sudo systemctl enable dnsmasq`  
