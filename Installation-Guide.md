@@ -391,3 +391,62 @@ It will be active and there should be no error.
 
 The service should start with the system start:  
 `sudo systemctl enable dnsmasq`  
+
+Now we can configure the access point software. Create a new config file:    
+`sudo nano /etc/hostapd/hostapd.conf`  
+
+Enter the following settings:  
+
+	# Interface and driver
+	interface=wlan0
+	#driver=nl80211
+	
+	# Wifi Configuration
+	ssid=MLSC-Wifi
+	channel=1
+	hw_mode=g
+	ieee80211n=1
+	ieee80211d=1
+	country_code=DE
+	wmm_enabled=1
+	
+	# Wifi Encryption
+	auth_algs=1
+	wpa=2
+	wpa_key_mgmt=WPA-PSK
+	rsn_pairwise=CCMP
+	wpa_passphrase=wifipassword
+	
+
+**You have to change `country_code` with your own country code.**  
+**Change the Wifi `channel` if the network performance is low.**  
+**Change the password `wpa_passphrase`**  
+
+Change the file rights. Only the admin should see the wifi password:  
+`sudo chmod 600 /etc/hostapd/hostapd.conf`  
+Check if the configuration worked:  
+`sudo hostapd -dd /etc/hostapd/hostapd.conf`  
+You can stop it with "Ctrl+C".  
+If hostapd won't start, you can try to unblock the wifi with `sudo rfkill unblock all` and start hostapd again `sudo hostapd -dd /etc/hostapd/hostapd.conf`.  
+Add hostapd to the autostart:  
+`sudo nano /etc/default/hostapd`  
+Add the following parameter:  
+
+	RUN_DAEMON=yes
+	DAEMON_CONF="/etc/hostapd/hostapd.conf"
+
+Start hostapd and check the status:  
+`sudo systemctl unmask hostapd`  
+`sudo systemctl start hostapd`  
+`sudo systemctl enable hostapd`  
+`sudo systemctl status hostapd`  
+The service should be active (running).  
+
+If you are using the autostart of MLSC, we have to modify it. MLSC will start before the Access Point finished the initialization.
+Open the autostart service:  
+`sudo nano /etc/init.d/mlsc`  
+Add `sleep 30s` between `cd /share/music_led_strip_control/server` and `sudo python3 main.py`. This will delay the start of MLSC. I know, it's not the most elegant solution, but it works. Increase/Decrease the waiting time of 30s if you see, MLSC will start before hostapd finished the initialization.
+The autostart service should look like this:  
+![image](https://user-images.githubusercontent.com/7833146/105545337-3a9fd780-5cfc-11eb-9f88-7af17fcd21ff.png)  
+Restart the system and check if everything works.  
+
