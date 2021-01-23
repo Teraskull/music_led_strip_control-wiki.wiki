@@ -1,5 +1,4 @@
-Revision 1.0
-
+![MLSC](https://user-images.githubusercontent.com/7833146/105612807-9c287a80-5dbe-11eb-8c25-2212d975a605.png)  
 ![Scheme_02](https://user-images.githubusercontent.com/7833146/104821835-ee0d5580-583e-11eb-8ed7-fbfc4f15a1a1.png)
 
 This installation guide will help you to install your own MLSC on your Raspberry Pi.
@@ -529,4 +528,4 @@ You can use a USB WiFi Dongle with the RT5370 Chipset to increase the limit to 1
 ![Bild9](https://user-images.githubusercontent.com/7833146/105577988-5c8d6e80-5d7d-11eb-89c1-358e1bf94436.jpg)
 ![Bild10](https://user-images.githubusercontent.com/7833146/105577989-5dbe9b80-5d7d-11eb-8f30-55d51903eb40.jpg)
 
-
+Revision 1.0
