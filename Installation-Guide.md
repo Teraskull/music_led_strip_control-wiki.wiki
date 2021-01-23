@@ -450,3 +450,80 @@ The autostart service should look like this:
 ![image](https://user-images.githubusercontent.com/7833146/105545337-3a9fd780-5cfc-11eb-9f88-7af17fcd21ff.png)  
 Restart the system and check if everything works.  
 
+### Setup ESP8266
+**Flash the firmware.**  
+I am using the Ardiono IDE for flashing the software. Ensure you have installed the right board packages.
+My Boardmanager URL is `https://dl.espressif.com/dl/package_esp32_index.json,http://arduino.esp8266.com/stable/package_esp8266com_index.json`. You can add this to the "Files/Preferences" Menu. Install the ESP Board Package inside the Board Manager and configure the Serial connections. This setting depends on your ESP Microcontroller you are using. In my case it's a NodeMCU with the following settings:  
+![image](https://user-images.githubusercontent.com/7833146/105575719-eb928a80-5d6d-11eb-9dc2-efa745fb856f.png)
+
+Now we have to install the needed libraries. Use the library manager for it:
+`ESP8266WiFi`  
+`WiFiUdp` 
+`NeoPixelBus` (NeoPixelBus by Makuna)
+
+Open the following file: `music_led_strip_control/client/udp/esp/nodemcu_client/nodemcu_client.ino`  
+We have to modify the following variables:  
+![image](https://user-images.githubusercontent.com/7833146/105575990-0f56d000-5d70-11eb-8923-368c42ead001.png)
+1. `NUM_LEDS` Number of LEDs you are using.
+2. `ssid` The Wifi SSID of your Access Point.
+3. `password` The password of your Access Point.
+4. `ip` The IP, that the ESP will use.
+5. `gateway` The Gateway IP of your Raspberry Pi. This should be the static IP you set before.
+6. `subnet` The Subnet Mask that your Access Point use.  
+
+Now you can build the program and flash it to the ESP.  
+![image](https://user-images.githubusercontent.com/7833146/105576125-fb5f9e00-5d70-11eb-9449-d4d17c12d71c.png)  
+The LED of the ESP should blink during the Upload Process and the console of the Arduino IDE should show this:  
+![image](https://user-images.githubusercontent.com/7833146/105576206-8345a800-5d71-11eb-8043-2620d718d9ae.png)  
+
+Now we can start with the wiring. 
+![Scheme_06](https://user-images.githubusercontent.com/7833146/105576468-382c9480-5d73-11eb-932e-32dabf0c6396.png)  
+  
+**Pinout**  
+![Pinout_ESP](https://user-images.githubusercontent.com/7833146/105576402-d5d39400-5d72-11eb-9e73-72ce857bb6c9.png)  
+Use a Ground Pin, to share the same Ground with LED Strip and Power supply.  
+Use the GPIO 3 Pin (RX) for the Data Signal cable.  
+
+### Setup MLSC
+Start MLSC and open the web interface: `http://<IP_OF_RASPBERRY_PI>` replace <IP_OF_RASPBERRY_PI> with the IP or hostname of the raspberry pi.  
+Switch to the Device Settings:  
+![image](https://user-images.githubusercontent.com/7833146/104822277-a76d2a80-5841-11eb-9a9f-4a854f3be5d1.png)  
+Add a new device with the following Settings:  
+![image](https://user-images.githubusercontent.com/7833146/105576646-88582680-5d74-11eb-9609-a539ba806a7b.png)  
+1. Switch to the newly created device. It should appear as "Default Device".
+2. Enter a name for the device.
+3. Set the max FPS. More FPS cause higher CPU usage. I would recommend using 60 frames per second.
+4. Enter the LED count.
+5. Define the mid of the LED Strip. If you use your LED strip around a corner, you can enter the number of LEDs before the corner.
+6. Select as "Used Output Type" "Output Network via UDP".
+7. Set the IP Address of the ESP.
+8. The port of the UDP connection. 7777 is the default setting.
+9. Save the changes.  
+
+Now you can turn on the LED Strip and check if the Network Connection and the LED strip works.
+
+### Error Handling
+There are multiple logging mechanisms implemented. The ESP Led Strip shows an LED Code during the connection phase.  
+LED 1: Connecting - The LED Stip tries to connect. The LED will blink.  
+LED 2: Reconnected - Indicates if the LED Strip reconnected to the Network.  
+LED 3: WL_CONNECTED - ESP connected to the Wifi Network.  
+LED 4: WL_NO_SHIELD - Could not find a wifi shield.  
+LED 5: WL_IDLE_STATUS - The wifi is in the idle state.  
+LED 6: WL_NO_SSID_AVAIL - Could not find the Wifi with the configured SSID.  
+LED 7: WL_SCAN_COMPLETED - Network scan completed.  
+LED 8: WL_CONNECTED - Connected to the Wifi.  
+LED 9: WL_CONNECT_FAILED - The connection failed.  
+LED 10: WL_CONNECTION_LOST - The connection to the wifi network was lost.  
+LED 11: WL_DISCONNECTED - The ESP disconnected from the network.  
+
+Additionally, you can monitor the serial output of the ESP. It will show you the current state.  
+## Example with a WS2812b LED Strip
+
+![Bild1](https://user-images.githubusercontent.com/7833146/105577428-e8050080-5d79-11eb-8c7f-5b96c8af3938.jpg)  
+![Bild2](https://user-images.githubusercontent.com/7833146/105577429-e9cec400-5d79-11eb-9a12-dcee1c5d842b.jpg)  
+![Bild3](https://user-images.githubusercontent.com/7833146/105577430-eb988780-5d79-11eb-8237-79fe2a5e1e2c.jpg)  
+![Bild5](https://user-images.githubusercontent.com/7833146/105577596-f7387e00-5d7a-11eb-9d8e-a4971d8a5d54.jpg)  
+![Bild9](https://user-images.githubusercontent.com/7833146/105577988-5c8d6e80-5d7d-11eb-89c1-358e1bf94436.jpg)
+![Bild10](https://user-images.githubusercontent.com/7833146/105577989-5dbe9b80-5d7d-11eb-8f30-55d51903eb40.jpg)
+
+
