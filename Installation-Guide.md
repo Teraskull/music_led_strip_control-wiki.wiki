@@ -1,4 +1,4 @@
-# **STILL IN PROGRESS!!!! DO NOT USE!!!!**
+Revision 1.0
 
 ![Scheme_02](https://user-images.githubusercontent.com/7833146/104821835-ee0d5580-583e-11eb-8ed7-fbfc4f15a1a1.png)
 
@@ -517,8 +517,11 @@ LED 10: WL_CONNECTION_LOST - The connection to the wifi network was lost.
 LED 11: WL_DISCONNECTED - The ESP disconnected from the network.  
 
 Additionally, you can monitor the serial output of the ESP. It will show you the current state.  
-## Example with a WS2812b LED Strip
+There is a hardware limitation of the maximum amount of clients that could connect to the raspberry pi.
+On the Raspberry Pi 4 it's ~8 clients. The Raspberry Pi 3b+ supports ~20.
+You can use a USB WiFi Dongle with the RT5370 Chipset to increase the limit to 100+.
 
+## Example with a WS2812b LED Strip
 ![Bild1](https://user-images.githubusercontent.com/7833146/105577428-e8050080-5d79-11eb-8c7f-5b96c8af3938.jpg)  
 ![Bild2](https://user-images.githubusercontent.com/7833146/105577429-e9cec400-5d79-11eb-9a12-dcee1c5d842b.jpg)  
 ![Bild3](https://user-images.githubusercontent.com/7833146/105577430-eb988780-5d79-11eb-8237-79fe2a5e1e2c.jpg)  
