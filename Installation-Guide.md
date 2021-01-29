@@ -4,15 +4,15 @@
 This installation guide will help you to install your own MLSC on your Raspberry Pi.
 ## Overview
 
-1. **Install Server**
-    1. Download and install dependencies
-    2. Setup Microphone
-    3. Install Music LED Strip Controller (MLSC)
-    4. Configure Music LED Strip Control
-    5. Add MLSC to the autostart.
-2. **Install Client/Output**
-    1. Local Raspberry Pi for Output
-    2. ESP8266 Client
+1. **[Install Server](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#1-install-server)**
+    1. [Download and install dependencies](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#i-download-and-install-dependencies)
+    2. [Setup Microphone](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#ii-setup-microphone)
+    3. [Install Music LED Strip Controller (MLSC)](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#iii-install-music-led-strip-controller-mlsc)
+    4. [Configure Music LED Strip Control](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#iv-configure-music-led-strip-control)
+    5. [Add MLSC to the autostart.](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#v-add-mlsc-to-the-autostart)
+2. **[Install Client/Output](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#2-install-clientoutput)**
+    1. [Local Raspberry Pi for Output](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#i-local-raspberry-pi-for-output)
+    2. [ESP8266 Client](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#esp8266-client)
 
 
 ***
