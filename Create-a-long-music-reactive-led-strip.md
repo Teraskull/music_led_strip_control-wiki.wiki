@@ -2,6 +2,9 @@
 You want to create a long LED Strip for your room, or even outdoor?
 I'll show you how to do this and where the limits are.
 
+**Important: This tutorial is not up to date. There is a better way to do this with WS2815.**
+**The described wiring was used in this project: [YouTube: Music LED Strip Control DIY (Raspberry Pi and WS2812B)](https://www.youtube.com/watch?v=jAL1DfeYQI8)**
+
 Key facts:
 * 15 meters
 * 900 LEDs
