@@ -1,7 +1,10 @@
 ![MLSC](https://user-images.githubusercontent.com/7833146/105612807-9c287a80-5dbe-11eb-8c25-2212d975a605.png)  
 ![Scheme_02](https://user-images.githubusercontent.com/7833146/104821835-ee0d5580-583e-11eb-8ed7-fbfc4f15a1a1.png)
 
-This installation guide will help you to install your own MLSC on your Raspberry Pi.
+
+This installation guide will help you to install your own MLSC on your Raspberry Pi.  
+Check out the tutorial video I created for the installation:  
+[![Tutorial_Github](https://user-images.githubusercontent.com/7833146/106381265-d219c000-63b7-11eb-927d-43b96453d2d2.jpg)](https://youtu.be/ShpOVoOpqrQ)
 ## Overview
 
 1. **[Install Server](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#1-install-server)**
