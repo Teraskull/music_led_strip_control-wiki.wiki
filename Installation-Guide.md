@@ -1,5 +1,5 @@
-![MLSC](https://user-images.githubusercontent.com/7833146/105612807-9c287a80-5dbe-11eb-8c25-2212d975a605.png)  
-![Scheme_02](https://user-images.githubusercontent.com/7833146/104821835-ee0d5580-583e-11eb-8ed7-fbfc4f15a1a1.png)
+![MLSC](https://user-images.githubusercontent.com/24798198/107574531-1d6d7300-6bef-11eb-8d7f-83c42a5784d2.png)  
+
 
 
 This installation guide will help you to install your own MLSC on your Raspberry Pi.  
@@ -8,23 +8,43 @@ Check out the tutorial video I created for the installation:
 ## Overview
 
 1. **[Install Server](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#1-install-server)**
-    1. [Download and install dependencies](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#i-download-and-install-dependencies)
-    2. [Setup Microphone](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#ii-setup-microphone)
-    3. [Install Music LED Strip Controller (MLSC)](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#iii-install-music-led-strip-controller-mlsc)
-    4. [Configure Music LED Strip Control](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#iv-configure-music-led-strip-control)
-    5. [Add MLSC to the autostart.](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#v-add-mlsc-to-the-autostart)
+    1. [Install MLSC](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#install-mlsc)
+        1. [Automatic Setup Script](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#automatic-setup-script)
+        2. [Manual Setup](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#manual-setup)
+            1. Download and install dependencies
+            2. Setup Microphone
+            3. Install Music LED Strip Controller (MLSC)
+    4. [Configure Music LED Strip Control](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#configure-music-led-strip-control)
+    5. [Add MLSC to the autostart.](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#add-mlsc-to-the-autostart)
 2. **[Install Client/Output](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#2-install-clientoutput)**
     1. [Local Raspberry Pi for Output](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#i-local-raspberry-pi-for-output)
     2. [ESP8266 Client](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#esp8266-client)
 
+![Scheme_03](https://user-images.githubusercontent.com/24798198/107310140-209c1e00-6a8c-11eb-8bbb-0e99f63e667c.png)
 
 ***
 
 # 1. Install Server
-## i. Download and install dependencies
-### Preconditions
-I used a fresh installation of "Raspberry Pi OS Lite" 2021 11th January with the Kernel version 5.4. The hostname and password were changed and SSH was activated to connect it via Putty.
-### Let's start
+## Install MLSC
+
+**Preconditions**  
+I used a fresh installation of "Raspberry Pi OS Lite" 2021 11th January with the Kernel version 5.4. The hostname and password were changed and SSH was activated to connect it via Putty.  
+
+You have two options for installing MLSC. You can use the automatic setup script or do a manual setup.
+
+### Automatic Setup Script
+
+Run the following command in your terminal:  
+`curl -sSL https://raw.githubusercontent.com/TobKra96/music_led_strip_control/master/setup.sh | sudo bash`  
+
+After the installation was successful, continue with the following steps: 
+
+### Manual Setup
+
+#### Download and install dependencies
+
+  
+**Let's start**  
 1. **Update the libraries:**  
 `sudo apt-get update`  
 `sudo apt-get upgrade`  
@@ -66,7 +86,7 @@ Now move inside the python folder and install the python package:
 `sudo python3 setup.py install`  
   
 
-## ii. Setup microphone 
+#### Setup microphone 
 Please plug-in your microphone.    
 Create/edit `/etc/asound.conf`  
 `sudo nano /etc/asound.conf`  
@@ -166,13 +186,13 @@ To
 Now reboot.
 
 
-## iii. Install Music LED Strip Controller (MLSC)
+#### Install Music LED Strip Controller (MLSC)
 Move the the `/share` folder with:  
 `cd /share`  
 Clone the repository:  
 `sudo git clone https://github.com/TobKra96/music_led_strip_control.git`  
 
-## iv. Configure Music LED Strip Control
+## Configure Music LED Strip Control
 All dependencies should be installed and the MLSC program was downloaded from git. Now we can execute the program and configure the main settings.
 Navigate to the server folder with:  
 `cd /share/music_led_strip_control/server`  
@@ -201,7 +221,9 @@ This console output means, it found two audio inputs with the ids 1 and 2. 1 is 
 We want to use "2 - default - 44100.0" as input device.  
 
 Keep the program running and open a web-browser on a device in the same network.  
-Enter `http://<IP_OF_RASPBERRY_PI>` replace <IP_OF_RASPBERRY_PI> with the IP or hostname of the raspberry pi.  
+Enter `http://<IP_OF_RASPBERRY_PI>:8080` replace <IP_OF_RASPBERRY_PI> with the IP or hostname of the raspberry pi.  
+**Default Port: 8080**  
+  
 The Dashboard should appear. Select the General Settings in the navigation bar.  
 ![image](https://user-images.githubusercontent.com/7833146/104820976-e5198580-5838-11eb-96b4-1ae27904d872.png)  
 
@@ -213,7 +235,7 @@ Press save ![image](https://user-images.githubusercontent.com/7833146/104821139-
 ![image](https://user-images.githubusercontent.com/7833146/104821178-5e65a800-583a-11eb-8cba-8ccbc2634dc0.png)  
 Restart the program by pressing "CTRL+C" and restart it with `sudo python3 main.py`. The error should be dissapeard and the program selects the input device with the id 2.
 
-## v. Add MLSC to the autostart.
+## Add MLSC to the autostart.
 You can easily create an autostart script for the program. Every time you start the raspberry pi, the program will run.
 Stop MLSC if it still running.  
 
@@ -291,7 +313,8 @@ Pin 34: Ground Pin for the ground cable.
 Pin 12 (GPIO 18): Data Pin for the data cable.   
 
 ### Add output in MLSC
-Start MLSC and open the web interface: `http://<IP_OF_RASPBERRY_PI>` replace <IP_OF_RASPBERRY_PI> with the IP or hostname of the raspberry pi.  
+Start MLSC and open the web interface: `http://<IP_OF_RASPBERRY_PI>:8080` replace <IP_OF_RASPBERRY_PI> with the IP or hostname of the raspberry pi.  
+**Default Port: 8080**    
 Switch to the Device Settings:  
 ![image](https://user-images.githubusercontent.com/7833146/104822277-a76d2a80-5841-11eb-9a9f-4a854f3be5d1.png)  
 Create a new device:  
@@ -487,7 +510,9 @@ Use a Ground Pin, to share the same Ground with LED Strip and Power supply.
 Use the GPIO 3 Pin (RX) for the Data Signal cable.  
 
 ### Setup MLSC
-Start MLSC and open the web interface: `http://<IP_OF_RASPBERRY_PI>` replace <IP_OF_RASPBERRY_PI> with the IP or hostname of the raspberry pi.  
+Start MLSC and open the web interface: `http://<IP_OF_RASPBERRY_PI>:8080` replace <IP_OF_RASPBERRY_PI> with the IP or hostname of the raspberry pi.  
+**Default Port: 8080**  
+
 Switch to the Device Settings:  
 ![image](https://user-images.githubusercontent.com/7833146/104822277-a76d2a80-5841-11eb-9a9f-4a854f3be5d1.png)  
 Add a new device with the following Settings:  
