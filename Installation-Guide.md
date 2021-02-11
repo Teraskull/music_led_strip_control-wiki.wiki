@@ -37,7 +37,7 @@ You have two options for installing MLSC. You can use the automatic setup script
 Run the following command in your terminal:  
 `curl -sSL https://raw.githubusercontent.com/TobKra96/music_led_strip_control/master/setup.sh | sudo bash`  
 
-After the installation was successful, continue with the following steps: 
+After the installation was successful, continue with the following steps: [Configure Music LED Strip Control](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#configure-music-led-strip-control)
 
 ### Manual Setup
 
