@@ -239,59 +239,65 @@ Restart the program by pressing "CTRL+C" and restart it with `sudo python3 main.
 You can easily create an autostart script for the program. Every time you start the raspberry pi, the program will run.
 Stop MLSC if it still running.  
 
-Create the autostart script:
-`sudo nano /etc/init.d/mlsc`
+1. Create a file `mlsc.service` in `/etc/systemd/system/`:
 
-Paste the following script and change the location of mlsc if neccessarry (/share/music_led_strip_control/server):
-
-```
-#! /bin/sh
-### BEGIN INIT INFO
-# Provides: mlsc
-# Required-Start: $syslog
-# Required-Stop: $syslog
-# Default-Start: 2 3 4 5
-# Default-Stop: 0 1 6
-# Short-Description: Music LED Strip Control
-# Description:
-### END INIT INFO
- 
-case "$1" in
-    start)
-        echo "Start Music LED Strip Control"
-		cd /share/music_led_strip_control/server
-        sudo python3 main.py
-        ;;
-    stop)
-        echo "MLSC will be stopped"
-        # Stop program
-        sudo killall python3
-        ;;
-    *)
-        echo "User: /etc/init.d/mlsc {start|stop}"
-        exit 1
-        ;;
-esac
- 
-exit 0
+```shell
+sudo touch /etc/systemd/system/mlsc.service
 ```
 
-Change the rights of the script  
-`sudo chmod 755 /etc/init.d/mlsc`  
+2. Add this to the created file:
 
-Now you can test the script with:  
-`sudo /etc/init.d/mlsc start`  
-The server should start.  
+```ini
+[Unit]
+Description=Music LED Strip Control
+After=network.target
 
-You can stop the script with:  
-`sudo /etc/init.d/mlsc stop`  
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/share/music_led_strip_control/
+ExecStart=sudo python3 server/main.py
+Restart=always
+RestartSec=5
+KillMode=control-group
 
-To add the script into the autostart enter:  
-`sudo update-rc.d mlsc defaults`  
+[Install]
+WantedBy=multi-user.target
+```
 
-If you want to remove the script you can enter:  
-`sudo update-rc.d -f mlsc remove`  
+3. Next, run these commands to enable and start MLSC:
 
+```shell
+sudo systemctl daemon-reload
+
+sudo systemctl enable mlsc.service
+
+sudo systemctl start mlsc.service
+```
+
+4. Reboot:
+
+```shell
+sudo reboot
+```
+
+5. Check if the service is running:
+
+```shell
+sudo systemctl status mlsc.service
+```
+
+6. Done! Should restart on reboot.
+
+To remove the service from autostart, run these commands:
+
+```shell
+sudo systemctl stop mlsc.service
+
+sudo systemctl disable mlsc.service
+```
+
+**Note:** The `WorkingDirectory` specified here is in `/share`, so if you did not change anything during the installation, it should work without issues.
 
 ***
 # 2. Install Client/Output
@@ -466,13 +472,6 @@ Start hostapd and check the status:
 `sudo systemctl enable hostapd`  
 `sudo systemctl status hostapd`  
 The service should be active (running).  
-
-If you are using the autostart of MLSC, we have to modify it. MLSC will start before the Access Point finished the initialization.
-Open the autostart service:  
-`sudo nano /etc/init.d/mlsc`  
-Add `sleep 30s` between `cd /share/music_led_strip_control/server` and `sudo python3 main.py`. This will delay the start of MLSC. I know, it's not the most elegant solution, but it works. Increase/Decrease the waiting time of 30s if you see, MLSC will start before hostapd finished the initialization.
-The autostart service should look like this:  
-![image](https://user-images.githubusercontent.com/7833146/105545337-3a9fd780-5cfc-11eb-9f88-7af17fcd21ff.png)  
 Restart the system and check if everything works.  
 
 ### Setup ESP8266
