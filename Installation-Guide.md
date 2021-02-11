@@ -3,7 +3,7 @@
 
 
 This installation guide will help you to install your own MLSC on your Raspberry Pi.  
-Check out the tutorial video I created for the installation:  
+Check out the tutorial video I have created for the installation:  
 [![Tutorial_Github](https://user-images.githubusercontent.com/7833146/106381265-d219c000-63b7-11eb-927d-43b96453d2d2.jpg)](https://youtu.be/ShpOVoOpqrQ)
 ## Overview
 
