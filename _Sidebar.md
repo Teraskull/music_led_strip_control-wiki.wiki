@@ -3,6 +3,8 @@
 
  [Installation Guide](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide)
 
+ [Update Guide](https://github.com/TobKra96/music_led_strip_control/wiki/Update-Guide)
+
 ## Tutorials	
  [Create an autorun script](https://github.com/TobKra96/music_led_strip_control/wiki/Create-an-autostart-script)
 
