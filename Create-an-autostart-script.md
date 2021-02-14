@@ -2,7 +2,7 @@ You can easily create an autostart script for the programm. Every time you start
 
 ## Add MLSC to the autostart.
 You can easily create an autostart script for the program. Every time you start the raspberry pi, the program will run.
-Stop MLSC if it still running.  
+Stop MLSC if it still running.
 
 1. Create a file `mlsc.service` in `/etc/systemd/system/`:
 
