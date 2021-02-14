@@ -2,16 +2,19 @@ This guide will help you to create your own effect.
 We will create an effect called "effect_custom". Replace the name with your effect name.
 
 You can find all modified files here: [Custom Effect Demo Files](https://gist.github.com/TobKra96/2e3fb76395aeb67c77afffc77e07b8f5)
-**Do not copy and paste the whole file. These files may be not up to date! Use the files from the master and add the needed code lines.**
+
+**Do not copy and paste the whole file. These files may be outdated! Use the files from the master branch and add the required code lines.**
 
 ## Create the effect
 
-Create a new file inside the folder: `music_led_strip_control/server/libs/effects/`
-Call it `effect_custom.py`
-Add the following content:
-
+Create a new file inside the directory `music_led_strip_control/server/libs/effects/`:
+```shell
+sudo touch /share/music_led_strip_control/server/libs/effects/effect_custom.py
 ```
-from libs.effects.effect import Effect # pylint: disable=E0611, E0401
+
+Add the following content:
+```python
+from libs.effects.effect import Effect  # pylint: disable=E0611, E0401
 
 import numpy as np
 from scipy.ndimage.filters import gaussian_filter1d
@@ -23,7 +26,7 @@ class EffectCustom(Effect):
         # Call the constructor of the base class.
         super(EffectCustom, self).__init__(device)
 
-        # Init your custom Variables here
+        # Init your custom variables here.
 
 
     def run(self):
@@ -37,93 +40,167 @@ class EffectCustom(Effect):
         if y is None:
             return
 
-        # Build an empty array
+        # Build an empty array.
         output_array = np.zeros((3, self._device.device_config["LED_Count"]))
 
-        # Use this output method for music responsive effects. It will put the output array into a queue.
+        # Use this output method for music responsive effects.
+        # It will put the output array into a queue.
         # After this it continues directly with the next music signal.
         self.queue_output_array_noneblocking(output_array)
 
-        # Use this output method for none music responsive effect. It will block the effect until the array was output.
+        # Use this output method for non-music responsive effects.
+        # It will block the effect until the array was output.
         self.queue_output_array_blocking(output_array)
 ```
 
-This is the file you will manipulate the output array.
-Variables:
+Above is the file where you will manipulate the output array.
 
-`class EffectCustom(Effect):` Creates a new class EffectCustom that is derived from Effect.
-`def __init__(self, device):` This will be called during the start of the effect. It will be executed one time. Add all variables that should be stored between the output cycle. E.g. the previous output array.
-`def run(self):` This method will be called every time, the program wants to update the led strip. E.g. 60 times per second. Add the array manipulation here.
-`effect_config = self._device.device_config["effects"]["effect_custom"]` These are the configs of your effect, that are stored inside the config.json.
-`led_count = self._device.device_config["LED_Count"]` The count of the LEDs.
-`led_mid = self._device.device_config["LED_Mid"]` The mid you set for this LED strip.
-`y` This variable is the audio signal, that was captured between the last call of the run and now. It is an array of 24 elements and represents the level of a specific frequency range. It goes from lows to highs. See the other effects to get an idea of it.
-`output_array` This is the array you will output. It is three dimensional with the length of the led strip. E.g. `output[0][:]` the [0] represents the red color channel. [:] selects all LEDs. See the other effects for inspiration.
-`self.queue_output_array_noneblocking(output_array)` or `self.queue_output_array_blocking(output_array)` This will put the output_array into a queue which will output it. Use the blocking method for none music reactive and the none blocking one for music reactive effects.
+Code description:
 
+Create a new class EffectCustom that inherits from Effect.
+```python
+class EffectCustom(Effect):
+```
+
+This will be called during the start of the effect. It will be executed once. Add all variables that should be stored between the output cycle. E.g. the previous output array.
+```python
+def __init__(self, device):
+```
+
+This method will be called each time the program wants to update the LED strip. E.g. 60 times per second. Add the array manipulation here.
+```python
+def run(self):
+```
+
+Configs of your effect, that are stored inside the config.json.
+```python
+effect_config = self._device.device_config["effects"]["effect_custom"]
+```
+
+The count of the LEDs.
+```python
+led_count = self._device.device_config["LED_Count"]
+```
+
+The mid that you set for this LED strip.
+```python
+led_mid = self._device.device_config["LED_Mid"]
+```
+
+This variable is the audio signal that was captured between the last call of the run and now. It is an array of 24 elements and represents the level of a specific frequency range. It goes from lows to highs. See the other effects to understand it better.
+```python
+y
+```
+
+This is the array you will output. It is three-dimensional with the length of the LED strip.
+E.g. `output[0][:]` the `[0]` represents the red color channel.
+`[:]` selects all LEDs. See the other effects for inspiration.
+```python
+output_array
+```
+
+This will put the `output_array` into a queue which will output it. Use the blocking method for non-music effects and the non-blocking one for music reactive effects.
+```python
+self.queue_output_array_noneblocking(output_array)
+
+self.queue_output_array_blocking(output_array)
+```
 
 
 ## Set all dependencies
 ### Configuration
+
+Add the configuration of your effect inside the config"
+
 ![image](https://user-images.githubusercontent.com/7833146/107124881-8d55c380-68a6-11eb-835a-0d5ee172efcd.png)
-Add the configuration of your effect inside the config. Remember the following line: `effect_config = self._device.device_config["effects"]["effect_custom"]`
-Open `music_led_strip_control/server/libs/config.json.bak` (this is the backup, which will be used if you reset your settings) and add your effect.
-Go to `default_device` then `effects` now you should see some other effect settings like effect_bars.
-Add your own settings:
-```
-"effect_custom": {
-                "setting1": 1,
-                "setting2": 0.7
-            },
+
+Remember the following line:
+```python
+effect_config = self._device.device_config["effects"]["effect_custom"]
 ```
 
-Add the same block inside `music_led_strip_control/server/libs/config.json`. You have to add it inside all of your existing devices and the "default_device" block.
+Open `music_led_strip_control/server/libs/config.json.bak` (this is the backup config, which will be used if you reset your settings) and add your effect.
+Find `default_device`, then `effects`. Now you should see some other effect settings like `effect_bars`.
+
+Add your own settings:
+```json
+"effect_custom": {
+    "setting1": 1,
+    "setting2": 0.7
+},
+```
+
+Add the same block inside `music_led_strip_control/server/libs/config.json`.
+
+You have to add it inside all of your existing devices and the "default_device" block.
+
 
 ### EffectsEnum
+Add a new entry in `music_led_strip_control/server/libs/effects_enum.py`:
+```python
+effect_custom = 26
+```
+
 ![image](https://user-images.githubusercontent.com/7833146/107124908-bf672580-68a6-11eb-9cfb-c1e599eb08ff.png)
-Add a new entry in `music_led_strip_control/server/libs/effects_enum.py`
-`effect_custom = 26`
+
 
 ### Effect Service
-Open the file: `music_led_strip_control/server/libs/effect_service.py`
-Add your Effect to the imports:
-`from libs.effects.effect_custom import EffectCustom # pylint: disable=E0611, E0401`
+Add your effect to the imports in `music_led_strip_control/server/libs/effect_service.py`:
+```python
+from libs.effects.effect_custom import EffectCustom  # pylint: disable=E0611, E0401`
+```
+
 ![image](https://user-images.githubusercontent.com/7833146/107124957-0a813880-68a7-11eb-806a-d8c31e6cefa6.png)
-Now add your effect to the available effects: `self._available_effects`
-Add a new entry: `EffectsEnum.effect_custom: EffectCustom` This will link your effect class with the enum.
+
+Add your effect to the available effects in `self._available_effects`:
+```python
+EffectsEnum.effect_custom: EffectCustom
+```
+This will link your effect class with the enum.
+
 ![image](https://user-images.githubusercontent.com/7833146/107124929-e7568900-68a6-11eb-9813-4335f411465d.png)
+
 
 ## Web interface integration
 
 ### Dashboard
+
+Add a new tile to the Dashboard.
+
 ![image](https://user-images.githubusercontent.com/7833146/107124706-d1949400-68a5-11eb-96a4-7bd0870a10ea.png)
-Add a new Tile on the Dashboard. Open the following file: `music_led_strip_control/server/libs/templates/dashboard.html`
-Create a new li element:
-```
+
+Open `music_led_strip_control/server/libs/templates/dashboard.html` and create a new `li` element:
+```html
 <li id="effect_custom">
   <i class="fa fa-male dasboard-glyph" aria-hidden="true"></i>
   <span class="glyphicon-class">Custom</span>
 </li>
 ```
-Change the icon "fa-male" with an icon in this list: https://fontawesome.com/v4.7.0/icons/
+
+Change the icon "fa-male" with any icon in this list: https://fontawesome.com/icons?d=gallery&m=free
 
 
-### Create Effect Setting Site
+### Create Effect Settings page
 ![image](https://user-images.githubusercontent.com/7833146/107124840-5a133480-68a6-11eb-85b1-d9a17010c97a.png)
-First, we have to create the endpoint. Open `music_led_strip_control/server/libs/webserver.py`
-Add the following code to the "Effects" section.
 
-```
+Create the endpoint. Open `music_led_strip_control/server/libs/webserver.py` and add the following code to the "Effects" section.
+
+```python
     @server.route('/effects/effect_custom', methods=['GET', 'POST'])
-    def effect_custom(): # pylint: disable=E0211
+    def effect_custom():  # pylint: disable=E0211
         # Render the effect_custom page
         return render_template('effects/effect_custom.html')
 ```
+
 ![image](https://user-images.githubusercontent.com/7833146/107124986-3ef4f480-68a7-11eb-9314-033eb5a2d4fe.png)
 
-Create a new file called `effect_custom.html` inside `music_led_strip_control/server/libs/templates/effects/`
-Add the following content:
+Create `effect_custom.html` inside `music_led_strip_control/server/libs/templates/effects/`
+```shell
+sudo touch /share/music_led_strip_control/server/libs/templates/effects/effect_custom.html
 ```
+
+Add the following content to `effect_custom.html`:
+```html
 {% extends "base/base_site.html" %}
 
 {% block title %}Custom Effect{% endblock title %}
@@ -167,28 +244,26 @@ Add the following content:
 
 <script src="{{ url_for('static', filename='vendors/switchery/dist/switchery.min.js') }}" type="text/javascript"></script>
 
-<script src="{{ url_for('static', filename='vendors/select2/dist/js/select2.full.min.js') }}" type="text/javascript"></script>
-
-<script src="{{ url_for('static', filename='vendors/iCheck/icheck.min.js') }}" type="text/javascript"></script>
-
 <!-- Validator -->
 <script src="{{ url_for('static', filename='vendors/validator/validator.js') }}" type="text/javascript"></script>
 
 <!-- jQuery Knob -->
-<script src="{{ url_for('static', filename='vendors/jquery-knob/js/jquery.knob.js') }}"></script>
+<script src="{{ url_for('static', filename='vendors/jquery-knob/dist/jquery.knob.min.js') }}"></script>
 
 <!-- Custom Theme Scripts -->
 <script src="{{ url_for('static', filename='own/js/settings.effect.js') }}"></script>
 {% endblock custom_javascripts %}
 ```
-This will add Setting1 and Settings2. See the other effect settings pages for gradients and colors.
+
+This will add `Setting1` and `Settings2` knobs. See the other effect settings pages for gradients and colors.
 
 
 ### Add Settings Site to the Navigation
 ![image](https://user-images.githubusercontent.com/7833146/107124784-21735b00-68a6-11eb-8351-cba0cec3863f.png)
-Open `music_led_strip_control/server/libs/templates/nav/sidebar.html`
 
-Add a new li element:
-`<li><a href="/effects/effect_custom">Custom</a></li>`
+Open `music_led_strip_control/server/libs/templates/nav/sidebar.html` and add a new `li` element:
+```html
+<li><a href="/effects/effect_custom">Custom</a></li>
+```
 
-Revision 1.0
+Revision 2.0
