@@ -742,19 +742,19 @@ Add a new device with the following Settings:
 Now you can turn on the LED Strip and check if the Network Connection and the LED strip works.
 
 ### Error Handling
-There are multiple logging mechanisms implemented. The ESP Led Strip shows an LED Code during the connection phase.
-LED 1: Connecting - The LED Stip tries to connect. The LED will blink.
-LED 2: Reconnected - Indicates if the LED Strip reconnected to the local network.
-LED 3: WL_CONNECTED - ESP connected to the WiFi Network.
-LED 4: WL_NO_SHIELD - Could not find a WiFi shield.
-LED 5: WL_IDLE_STATUS - The WiFi is in the idle state.
-LED 6: WL_NO_SSID_AVAIL - Could not find the Wifi with the configured SSID.
-LED 7: WL_SCAN_COMPLETED - Network scan completed.
-LED 8: WL_CONNECTED - Connected to the WiFi.
-LED 9: WL_CONNECT_FAILED - The connection failed.
-LED 10: WL_CONNECTION_LOST - The connection to the WiFi network was lost.
-LED 11: WL_DISCONNECTED - The ESP disconnected from the local network.
-
+There are multiple logging mechanisms implemented. The ESP Led Strip shows an LED Code during the connection phase.  
+LED 1: Connecting - The LED Stip tries to connect. The LED will blink.  
+LED 2: Reconnected - Indicates if the LED Strip reconnected to the local network.  
+LED 3: WL_CONNECTED - ESP connected to the WiFi Network.  
+LED 4: WL_NO_SHIELD - Could not find a WiFi shield.  
+LED 5: WL_IDLE_STATUS - The WiFi is in the idle state.  
+LED 6: WL_NO_SSID_AVAIL - Could not find the Wifi with the configured SSID.  
+LED 7: WL_SCAN_COMPLETED - Network scan completed.   
+LED 8: WL_CONNECTED - Connected to the WiFi.  
+LED 9: WL_CONNECT_FAILED - The connection failed.  
+LED 10: WL_CONNECTION_LOST - The connection to the WiFi network was lost.  
+LED 11: WL_DISCONNECTED - The ESP disconnected from the local network.  
+  
 Additionally, you can monitor the serial output of the ESP. It will show you the current state.
 There is a hardware limitation of the maximum amount of clients that could connect to the raspberry pi.
 On the Raspberry Pi 4 it's ~8 clients. The Raspberry Pi 3b+ supports ~20.
