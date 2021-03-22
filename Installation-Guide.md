@@ -345,15 +345,16 @@ After=network.target
 
 [Service]
 Type=simple
-User=pi
-WorkingDirectory=/share/music_led_strip_control/
-ExecStart=sudo python3 server/main.py
+User=root
+WorkingDirectory=/share/music_led_strip_control/server
+ExecStart=python3 main.py
 Restart=always
 RestartSec=5
 KillMode=control-group
 
 [Install]
 WantedBy=multi-user.target
+
 ```
 
 3. Run the following commands to enable and start MLSC:
