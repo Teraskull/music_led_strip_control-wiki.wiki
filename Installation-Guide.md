@@ -96,6 +96,27 @@ Install PyAudio (Offers the audio input stream, which will be processed.):
 ```shell
 sudo pip3 install pyaudio
 ```
+Install coloredlogs:
+```shell
+sudo pip3 install coloredlogs
+```
+Install Flask_Login:
+```shell
+sudo pip3 install Flask_Login
+```
+Install Jinja2:
+```shell
+sudo pip3 install Jinja2
+```
+Install environs:
+```shell
+sudo pip3 install environs
+```
+Install waitress:
+```shell
+sudo pip3 install waitress
+```
+
 
 4. **Build and install the rpi_ws281x module.**
 
@@ -773,4 +794,4 @@ Download the 3D Printer Files here:
 ![Bild9](https://user-images.githubusercontent.com/7833146/105577988-5c8d6e80-5d7d-11eb-89c1-358e1bf94436.jpg)
 ![Bild10](https://user-images.githubusercontent.com/7833146/105577989-5dbe9b80-5d7d-11eb-8f30-55d51903eb40.jpg)
 
-Revision 2.0
+Revision 2.1
