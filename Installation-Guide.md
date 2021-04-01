@@ -530,6 +530,12 @@ sudo apt install dnsmasq hostapd
 
 **Configure the packages:**
 
+If your wifi is already configured with a network, please delete the network config:
+* In the terminal type: sudo nano /etc/wpa_supplicant/wpa_supplicant.conf
+* Delete the relevant wifi network block (including the ‘network=’ and opening/closing braces.
+* Press ctrl-x followed by ‘y’ and enter to save the file.
+* You’re done!
+
 We start with the DHCP settings.
 
 Open/create the following file:
