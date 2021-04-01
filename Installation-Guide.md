@@ -467,6 +467,34 @@ Now enter the following changes:
 
 Now you can go back to the Dashboard and select an effect. The LED strip should turn on.
 
+### Limitations
+MLSC uses the [rpi_ws281x](https://github.com/jgarff/rpi_ws281x) library for the output signal.
+We are using the PWM for signal generation.
+If your LED strip only flicker or do not set the led colors as expected check your resistance of the potentiometer or resistor.
+Another solution could be:
+
+Since this library and the onboard Raspberry Pi audio
+both use the PWM, they cannot be used together.  You will need to
+blacklist the Broadcom audio kernel module by creating a file
+`/etc/modprobe.d/snd-blacklist.conf` with
+
+    blacklist snd_bcm2835
+
+If the audio device is still loading after blacklisting, you may also
+need to comment it out in the /etc/modules file.
+
+On headless systems you may also need to force audio through hdmi
+Edit config.txt and add:
+
+    hdmi_force_hotplug=1
+    hdmi_force_edid_audio=1
+
+A reboot is required for this change to take effect
+
+Some distributions use audio by default, even if nothing is being played.
+If audio is needed, you can use a USB audio device instead.
+
+
 ### Example with a WS2815 LED Strip
 * Raspberry Pi 4
 * WS2815 144 LED/m 12V
@@ -794,4 +822,4 @@ Download the 3D Printer Files here:
 ![Bild9](https://user-images.githubusercontent.com/7833146/105577988-5c8d6e80-5d7d-11eb-89c1-358e1bf94436.jpg)
 ![Bild10](https://user-images.githubusercontent.com/7833146/105577989-5dbe9b80-5d7d-11eb-8f30-55d51903eb40.jpg)
 
-Revision 2.1
+Revision 2.2
