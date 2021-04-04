@@ -1,7 +1,7 @@
+## Add MLSC to the autostart.
 Using a `systemd` service, each time Raspberry Pi reboots, MLSC will run.
 
-## Add MLSC to the autostart.
-Stop MLSC if it still running.
+Stop MLSC if it is still running.
 
 1. Create a file `mlsc.service` in `/etc/systemd/system/`:
 ```shell
@@ -16,9 +16,9 @@ After=network.target
 
 [Service]
 Type=simple
-User=pi
-WorkingDirectory=/share/music_led_strip_control/
-ExecStart=sudo python3 server/main.py
+User=root
+WorkingDirectory=/share/music_led_strip_control/server
+ExecStart=python3 main.py
 Restart=always
 RestartSec=5
 KillMode=control-group
@@ -57,3 +57,5 @@ sudo systemctl disable mlsc.service
 ```
 
 **Note:** The `WorkingDirectory` specified in the service is `/share`. If you did not change anything during the installation, the service should work without issues.
+
+Revision 2.2

@@ -4,9 +4,14 @@
 
 This installation guide will help you install your own MLSC on your Raspberry Pi.
 
-Check out the tutorial video I have created for the manual installation:
+Check out the tutorial video I created for the manual installation:
 
-[![Tutorial_Github](https://user-images.githubusercontent.com/7833146/106381265-d219c000-63b7-11eb-927d-43b96453d2d2.jpg)](https://youtu.be/ShpOVoOpqrQ)
+<p align="center">
+  <a style="text-decoration:none" href="https://youtu.be/ShpOVoOpqrQ">
+    <img src="https://user-images.githubusercontent.com/24798198/108500735-87051580-72b0-11eb-8841-65f79421277a.png" alt="Tutorial_Github" />
+  </a>
+</p>
+
 ## Overview
 
 1. **[Install Server](https://github.com/TobKra96/music_led_strip_control/wiki/Installation-Guide/_edit#1-install-server)**
@@ -288,24 +293,23 @@ sudo python3 main.py
 ```
 You will get a terminal output like this:
 
-![image](https://user-images.githubusercontent.com/24798198/107866974-d0033700-6e76-11eb-8088-55da87ab9435.png)
+![image](https://user-images.githubusercontent.com/24798198/113498801-88149e00-9510-11eb-8587-3ec4afbb9a70.png)
 
 The error in the screenshot is caused by the missing microphone config:
 
 ```log
-Found the following audio sources:
-1 - USB PnP Sound Device: Audio (hw:1,0) - 44100.0
-2 - default - 44100.0
-********************************************************
-*                      Error                           *
-********************************************************
-Could not find the mic with the id: 0
-Using the first mic as fallback.
-Please change the id of the mic inside the config.
-Selected ID: 1
-Using 1 - USB PnP Sound Device: Audio (hw:1,0) - 44100.0
-Leaving init_devices()
-Starting Open Audio Stream...
+INFO     - libs.audio_process_service     - Found the following audio sources:
+INFO     - libs.audio_process_service     - 1 - USB PnP Sound Device: Audio (hw:1,0) - 44100.0
+INFO     - libs.audio_process_service     - 2 - default - 44100.0
+ERROR    - libs.audio_process_service     - ********************************************************
+ERROR    - libs.audio_process_service     - *                      Error                           *
+ERROR    - libs.audio_process_service     - ********************************************************
+ERROR    - libs.audio_process_service     - Could not find the mic with the id: 0
+ERROR    - libs.audio_process_service     - Using the first mic as fallback.
+ERROR    - libs.audio_process_service     - Please change the id of the mic inside the config.
+INFO     - libs.audio_process_service     - Selected ID: 1
+INFO     - libs.audio_process_service     - Using 1 - USB PnP Sound Device: Audio (hw:1,0) - 44100.0
+INFO     - libs.device                    - Starting device: Raspberry Pi
 ```
 
 The output means that MLSC found two audio inputs with the IDs 1 and 2. 1 is the USB Audio Device and 2 is the default audio device.
@@ -322,13 +326,13 @@ Replace `<IP_OF_RASPBERRY_PI>` with the IP or hostname of the Raspberry Pi.
 
 Make sure the port is set to the default port: **8080**
 
-The Dashboard should appear. Select the General Settings in the navigation bar:
+The Dashboard should appear. Select **General Settings** in the navigation sidebar:
 
-![image](https://user-images.githubusercontent.com/7833146/104820976-e5198580-5838-11eb-96b4-1ae27904d872.png)
+![image](https://user-images.githubusercontent.com/24798198/113498860-17ba4c80-9511-11eb-81f6-cda8e76230ed.png)
 
-Now you should see the General Settings with "Audio Source ID" and "Default Sample Rate".
+Now you should see the General Settings with **Audio Source ID** and **Default Sample Rate**.
 
-![image](https://user-images.githubusercontent.com/7833146/104821070-9e785b00-5839-11eb-91e6-b43eaa691400.png)
+![image](https://user-images.githubusercontent.com/24798198/113498891-4cc69f00-9511-11eb-821c-cb4387ce3d08.png)
 
 Change it to the matching entry that was in the console output, "2 - default - 44100.0":
 ```
@@ -336,9 +340,9 @@ Audio Source ID = 2
 Default Sample Rate = 44100
 ```
 
-![image](https://user-images.githubusercontent.com/7833146/104821178-5e65a800-583a-11eb-8cba-8ccbc2634dc0.png)
-
 Press the "Save" button on the bottom of the General Settings page. The changes should be applied.
+
+![image](https://user-images.githubusercontent.com/24798198/113498929-b8a90780-9511-11eb-8e64-f95f26de4e96.png)
 
 Restart MLSC:
 
@@ -351,7 +355,7 @@ The error should disappear and MLSC automatically will select the input device w
 ## Add MLSC to the autostart.
 Using a `systemd` service, each time Raspberry Pi reboots, MLSC will run.
 
-Stop MLSC if it still running.
+Stop MLSC if it is still running.
 
 1. Create a file `mlsc.service` in `/etc/systemd/system/`:
 ```shell
@@ -375,7 +379,6 @@ KillMode=control-group
 
 [Install]
 WantedBy=multi-user.target
-
 ```
 
 3. Run the following commands to enable and start MLSC:
@@ -413,7 +416,9 @@ sudo systemctl disable mlsc.service
 # 2. Install Client/Output
 ## i. Local Raspberry Pi for Output
 
-![Scheme_03](https://user-images.githubusercontent.com/7833146/104821877-3a589580-583f-11eb-93a9-90d5ffd603d3.png)
+<p align="center">
+    <img src="https://user-images.githubusercontent.com/24798198/113499055-083c0300-9513-11eb-9ea2-7dd30a22ed7b.png" alt="Scheme_03" />
+</p>
 
 ### Wiring
 The LED Strip, the Power Supply for the LED Strip, and the Raspberry Pi have to share the same GND. This is important for the signal.
@@ -443,23 +448,23 @@ Replace `<IP_OF_RASPBERRY_PI>` with the IP or hostname of the Raspberry Pi.
 
 Make sure the port is set to the default port: **8080**
 
-Go to the Device Settings:
+Go to **Device Settings**:
 
-![image](https://user-images.githubusercontent.com/7833146/104822277-a76d2a80-5841-11eb-9a9f-4a854f3be5d1.png)
+![image](https://user-images.githubusercontent.com/24798198/113498860-17ba4c80-9511-11eb-81f6-cda8e76230ed.png)
 
 Create a new device:
 
-![image](https://user-images.githubusercontent.com/7833146/104822297-c1a70880-5841-11eb-9e8e-76dc5bb1022f.png)
+![image](https://user-images.githubusercontent.com/24798198/113499089-7d0f3d00-9513-11eb-9a40-ca96bede7905.png)
 
-Now enter the following changes:
+Now change the following inputs according to your needs:
 
-![image](https://user-images.githubusercontent.com/7833146/105535324-0bcf3480-5cef-11eb-912c-7d3123df02ae.png)
+![image](https://user-images.githubusercontent.com/24798198/113499103-b2b42600-9513-11eb-8434-535d36baf336.png)
 
 1. Switch to the previously created device. It should appear as "Default Device".
 2. Enter a name for the device.
 3. Set the max FPS. Higher FPS causes higher CPU usage. Using 60 FPS is recommended.
 4. Enter the LED count.
-5. Define the mid of the LED Strip. If you use your LED strip around a corner, you can enter the number of LEDs before the corner.
+5. Define the middle of the LED Strip. If you use your LED strip around a corner, you can enter the number of LEDs before the corner.
 6. Select "Output Raspberry Pi" as "Used Output Type".
 7. Adjust the brightness of the LEDs.
 8. The GPIO Data Pin. Use GPIO 18.
@@ -470,29 +475,32 @@ Now you can go back to the Dashboard and select an effect. The LED strip should 
 ### Limitations
 MLSC uses the [rpi_ws281x](https://github.com/jgarff/rpi_ws281x) library for the output signal.
 We are using the PWM for signal generation.
-If your LED strip only flicker or do not set the led colors as expected check your resistance of the potentiometer or resistor.
+If your LED strip only flickers or does not set the LED colors as expected, check the resistance of the potentiometer or resistor.
 Another solution could be:
 
 Since this library and the onboard Raspberry Pi audio
-both use the PWM, they cannot be used together.  You will need to
-blacklist the Broadcom audio kernel module by creating a file
-`/etc/modprobe.d/snd-blacklist.conf` with
+both use the PWM, they cannot be used together. You will need to
+blacklist the Broadcom audio kernel module by creating a file `/etc/modprobe.d/snd-blacklist.conf` with the following inside:
 
-    blacklist snd_bcm2835
+```
+blacklist snd_bcm2835
+```
 
 If the audio device is still loading after blacklisting, you may also
-need to comment it out in the /etc/modules file.
+need to comment it out in the `/etc/modules` file.
 
-On headless systems you may also need to force audio through hdmi
-Edit config.txt and add:
+On headless systems you may also need to force audio through HDMI.
+Edit `config.txt` and add:
 
-    hdmi_force_hotplug=1
-    hdmi_force_edid_audio=1
+```ini
+hdmi_force_hotplug=1
+hdmi_force_edid_audio=1
+```
 
-A reboot is required for this change to take effect
+A reboot is required for this change to take effect.
 
 Some distributions use audio by default, even if nothing is being played.
-If audio is needed, you can use a USB audio device instead.
+If audio is required, you can use a USB audio device instead.
 
 
 ### Example with a WS2815 LED Strip
@@ -507,7 +515,9 @@ If audio is needed, you can use a USB audio device instead.
 ## ESP8266 Client
 Use an ESP8266 as a client. The Raspberry Pi will work as a server.
 
-![Scheme_04](https://user-images.githubusercontent.com/7833146/105535724-839d5f00-5cef-11eb-8af6-dafa4ee76826.png)
+<p align="center">
+    <img src="https://user-images.githubusercontent.com/24798198/113499246-9ebcf400-9514-11eb-9a72-d7bce0cea8b3.png" alt="Scheme_04" />
+</p>
 
 ### Concept
 For the Server and Client Architecture, we will create our own WiFi Access Point on the Raspberry Pi. This LED Wifi Network will be used for the LED Output data, which will be received by the ESP8266 clients. The Web Interface can be accessed on the default Home Network via Ethernet (LAN Port with cable).
@@ -757,11 +767,15 @@ The LED of the ESP should blink during the Upload Process and the console of the
 
 Now we can start with the wiring:
 
-![Scheme_06](https://user-images.githubusercontent.com/7833146/105576468-382c9480-5d73-11eb-932e-32dabf0c6396.png)
+<p align="center">
+    <img src="https://user-images.githubusercontent.com/24798198/113499246-9ebcf400-9514-11eb-9a72-d7bce0cea8b3.png" alt="Scheme_06" />
+</p>
 
 **Pinout**
 
-![Pinout_ESP](https://user-images.githubusercontent.com/7833146/105576402-d5d39400-5d72-11eb-9e73-72ce857bb6c9.png)
+<p align="center">
+    <img src="https://user-images.githubusercontent.com/7833146/105576402-d5d39400-5d72-11eb-9e73-72ce857bb6c9.png" alt="Pinout_ESP" />
+</p>
 
 Use a Ground Pin to share the same Ground with LED Strip and Power supply.
 
@@ -779,11 +793,11 @@ Make sure the port is set to the default port: **8080**
 
 Go to the Device Settings:
 
-![image](https://user-images.githubusercontent.com/7833146/104822277-a76d2a80-5841-11eb-9a9f-4a854f3be5d1.png)
+![image](https://user-images.githubusercontent.com/24798198/113498860-17ba4c80-9511-11eb-81f6-cda8e76230ed.png)
 
-Add a new device with the following Settings:
+Add a new device with the following settings:
 
-![image](https://user-images.githubusercontent.com/7833146/105576646-88582680-5d74-11eb-9609-a539ba806a7b.png)
+![image](https://user-images.githubusercontent.com/24798198/113499297-26a2fe00-9515-11eb-8e4d-fbb482a23fbc.png)
 
 1. Switch to the newly created device. It should appear as "Default Device".
 2. Enter a name for the device.
@@ -798,19 +812,19 @@ Add a new device with the following Settings:
 Now you can turn on the LED Strip and check if the Network Connection and the LED strip works.
 
 ### Error Handling
-There are multiple logging mechanisms implemented. The ESP Led Strip shows an LED Code during the connection phase.  
-LED 1: Connecting - The LED Stip tries to connect. The LED will blink.  
-LED 2: Reconnected - Indicates if the LED Strip reconnected to the local network.  
-LED 3: WL_CONNECTED - ESP connected to the WiFi Network.  
-LED 4: WL_NO_SHIELD - Could not find a WiFi shield.  
-LED 5: WL_IDLE_STATUS - The WiFi is in the idle state.  
-LED 6: WL_NO_SSID_AVAIL - Could not find the Wifi with the configured SSID.  
-LED 7: WL_SCAN_COMPLETED - Network scan completed.   
-LED 8: WL_CONNECTED - Connected to the WiFi.  
-LED 9: WL_CONNECT_FAILED - The connection failed.  
-LED 10: WL_CONNECTION_LOST - The connection to the WiFi network was lost.  
-LED 11: WL_DISCONNECTED - The ESP disconnected from the local network.  
-  
+There are multiple logging mechanisms implemented. The ESP Led Strip shows an LED Code during the connection phase.
+`LED 1: Connecting` - The LED Stip tries to connect. The LED will blink.
+`LED 2: Reconnected` - Indicates if the LED Strip reconnected to the local network.
+`LED 3: WL_CONNECTED` - ESP connected to the WiFi Network.
+`LED 4: WL_NO_SHIELD` - Could not find a WiFi shield.
+`LED 5: WL_IDLE_STATUS` - The WiFi is in the idle state.
+`LED 6: WL_NO_SSID_AVAIL` - Could not find the Wifi with the configured SSID.
+`LED 7: WL_SCAN_COMPLETED` - Network scan completed.
+`LED 8: WL_CONNECTED` - Connected to the WiFi.
+`LED 9: WL_CONNECT_FAILED` - The connection failed.
+`LED 10: WL_CONNECTION_LOST` - The connection to the WiFi network was lost.
+`LED 11: WL_DISCONNECTED` - The ESP disconnected from the local network.
+
 Additionally, you can monitor the serial output of the ESP. It will show you the current state.
 There is a hardware limitation of the maximum amount of clients that could connect to the raspberry pi.
 On the Raspberry Pi 4 it's ~8 clients. The Raspberry Pi 3b+ supports ~20.

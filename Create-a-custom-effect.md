@@ -110,17 +110,19 @@ self.queue_output_array_blocking(output_array)
 ## Set all dependencies
 ### Configuration
 
-Add the configuration of your effect inside the config"
+Add the configuration of your effect inside the config
 
-![image](https://user-images.githubusercontent.com/7833146/107124881-8d55c380-68a6-11eb-835a-0d5ee172efcd.png)
+![image](https://user-images.githubusercontent.com/24798198/113499512-d0cf5580-9516-11eb-9c30-fde6c09e75ad.png)
+
 
 Remember the following line:
 ```python
 effect_config = self._device.device_config["effects"]["effect_custom"]
 ```
 
-Open `music_led_strip_control/server/libs/config.json.bak` (this is the backup config, which will be used if you reset your settings) and add your effect.
-Find `default_device`, then `effects`. Now you should see some other effect settings like `effect_bars`.
+Open `music_led_strip_control/server/libs/config_template.json` (this is the template config, which will be used if you reset your settings) and add your effect.
+Find `all_devices` and `default_device`, then `effects`. Now you should see some other effect settings like `effect_bars`.
+
 
 Add your own settings:
 ```json
@@ -130,9 +132,9 @@ Add your own settings:
 },
 ```
 
-Add the same block inside `music_led_strip_control/server/libs/config.json`.
+Do the same steps in `/share/.mlsc/config.json`.
 
-You have to add it inside all of your existing devices and the "default_device" block.
+You have to add it inside all of your existing devices and both the `all_devices` and `default_device` blocks.
 
 
 ### EffectsEnum
@@ -167,103 +169,124 @@ This will link your effect class with the enum.
 
 Add a new tile to the Dashboard.
 
-![image](https://user-images.githubusercontent.com/7833146/107124706-d1949400-68a5-11eb-96a4-7bd0870a10ea.png)
+![image](https://user-images.githubusercontent.com/24798198/113499610-b8136f80-9517-11eb-89c0-be91bb4841a4.png)
 
-Open `music_led_strip_control/server/libs/templates/dashboard.html` and create a new `li` element:
+Open `/share/music_led_strip_control/server/libs/app/home/templates/dashboard.html` and create a new `div` element:
 ```html
-<li id="effect_custom">
-  <i class="fa fa-male dasboard-glyph" aria-hidden="true"></i>
-  <span class="glyphicon-class">Custom</span>
-</li>
+<div class="col-sm-6 col-md-4 col-lg-3 col-xl-2 mb-4">
+    <div id="effect_custom" class="card m-auto h-100 dashboard_effect">
+        <div class="card-block text-center">
+            <i class="fa fa-lightbulb" aria-hidden="true"></i>
+            <p class="mt-4 mb-0">Custom Effect</p>
+        </div>
+    </div>
+</div>
 ```
 
-Change the icon "fa-male" with any icon in this list: https://fontawesome.com/icons?d=gallery&m=free
+Change the icon "fa-lightbulb" with any icon in this list: https://fontawesome.com/icons?d=gallery&m=free
 
 
-### Create Effect Settings page
-![image](https://user-images.githubusercontent.com/7833146/107124840-5a133480-68a6-11eb-85b1-d9a17010c97a.png)
+### Create Custom Effect page:
+![image](https://user-images.githubusercontent.com/24798198/113499820-594ef580-9519-11eb-890a-b8c3ad2a7df8.png)
 
-Create the endpoint. Open `music_led_strip_control/server/libs/webserver.py` and add the following code to the "Effects" section.
-
-```python
-    @server.route('/effects/effect_custom', methods=['GET', 'POST'])
-    def effect_custom():  # pylint: disable=E0211
-        # Render the effect_custom page
-        return render_template('effects/effect_custom.html')
-```
-
-![image](https://user-images.githubusercontent.com/7833146/107124986-3ef4f480-68a7-11eb-9314-033eb5a2d4fe.png)
-
-Create `effect_custom.html` inside `music_led_strip_control/server/libs/templates/effects/`
+Create `effect_custom.html` inside `music_led_strip_control/server/libs/app/home/templates/effects/`
 ```shell
-sudo touch /share/music_led_strip_control/server/libs/templates/effects/effect_custom.html
+sudo touch /share/music_led_strip_control/server/libs/app/home/templates/effects/effect_custom.html
 ```
 
 Add the following content to `effect_custom.html`:
 ```html
-{% extends "base/base_site.html" %}
+{% extends "layouts/base.html" %}
 
-{% block title %}Custom Effect{% endblock title %}
+{% block title %} Edit Effect Custom {% endblock %}
+
+<!-- Specific CSS goes HERE -->
+{% block stylesheets %}{% endblock stylesheets %}
 
 {% block content %}
-<input type="hidden" id="settingsIdentifier" value="effect">
-<input type="hidden" id="effectIdentifier" value="effect_custom">
-<div class="row">
-  <div class="col-md-12">
-    <div class="x_panel">
-      <div class="x_content">
-        <div class="bs-docs-section">
-          <h2 id="dashboard-header-2">Custom Effect Settings</h2>
-          <p>Edit the Custom effect.
-          </p>
-          <form id="settingsForm" data-parsley-validate class="form-horizontal form-label-left" action method="post" novalidate>
 
-              <div class="item form-group">
-                <label class="center control-label col-md-3 col-sm-3 col-xs-12" for="setting1">Setting1</label>
-                <input id="setting1" class="knob col-md-6 col-sm-6 col-xs-12 setting_input"  type="number" data-step="0.01" data-angleoffset="-125" data-anglearc="250" data-max="10" data-width="100" data-height="100" data-cursor=true data-fgColor="#f0ad4e" value="1">
-              </div>
+    <div class="pcoded-content">
+        <div class="pcoded-inner-content">
+            <!-- [ breadcrumb ] start -->
+            <div class="page-header">
+                <div class="page-block">
+                    <div class="row align-items-center">
+                        <div class="col-md-12">
+                            <div class="page-header-title">
+                                <h5 class="m-b-10">Custom</h5>
+                            </div>
+                            <ul class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="/"><i class="feather icon-home"></i></a></li>
+                                <li class="breadcrumb-item"><a href="javascript:">Edit Effects</a></li>
+                                <li class="breadcrumb-item"><a href="javascript:">Custom</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- [ breadcrumb ] end -->
+            <div class="main-body">
+                <div class="page-wrapper">
+                    <!-- [ Main Content ] start -->
 
-              <div class="item form-group">
-                <label class="center control-label col-md-3 col-sm-3 col-xs-12" for="setting2">Setting2</label>
-                <input id="setting2" class="knob col-md-6 col-sm-6 col-xs-12 setting_input"  type="number" data-step="0.01" data-angleoffset="-125" data-anglearc="250" data-max="10" data-width="100" data-height="100" data-cursor=true data-fgColor="#f0ad4e" value="1">
-              </div>
+                    {% include 'includes/devices.html' %}
 
-              <div class="text-right">
-                  <button type="button" id="save_btn" class="btn btn-success">Save</button>
-              </div>
-          </form>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5>Custom Effect Settings</h5>
+                                </div>
+                                <div class="card-block">
+                                    <p>Choose the color for the custom effect.</p>
+                                    <input type="hidden" id="settingsIdentifier" value="effect">
+                                    <input type="hidden" id="effectIdentifier" value="effect_custom">
+                                    <form id="settingsForm">
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Setting1 <span for="Setting1" class="mb-0 badge badge-secondary"></span></label>
+                                                    <input id="Setting1" type="range" class="custom-range setting_input" min="0" max="100" step="1" required>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label>Setting2 <span for="Setting2" class="mb-0 badge badge-secondary"></span></label>
+                                                    <input id="Setting2" type="range" class="custom-range setting_input" min="0" max="100" step="1" required>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="mt-4 d-flex flex-md-row flex-column justify-content-md-end">
+                                            <button type="button" id="save_btn" class="btn btn-success m-0">Save</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- [ Main Content ] end -->
+                </div>
+            </div>
         </div>
-      </div>
     </div>
-  </div>
-</div>
 
 {% endblock content %}
 
-{% block custom_javascripts %}
-
-<script src="{{ url_for('static', filename='vendors/switchery/dist/switchery.min.js') }}" type="text/javascript"></script>
-
-<!-- Validator -->
-<script src="{{ url_for('static', filename='vendors/validator/validator.js') }}" type="text/javascript"></script>
-
-<!-- jQuery Knob -->
-<script src="{{ url_for('static', filename='vendors/jquery-knob/dist/jquery.knob.min.js') }}"></script>
-
-<!-- Custom Theme Scripts -->
-<script src="{{ url_for('static', filename='own/js/settings.effect.js') }}"></script>
-{% endblock custom_javascripts %}
+<!-- Specific Page JS goes HERE  -->
+{% block javascripts %}
+<script src="/static/assets/js/settings.effect.js"></script>
+{% endblock javascripts %}
 ```
 
-This will add `Setting1` and `Settings2` knobs. See the other effect settings pages for gradients and colors.
+This will add `Setting1` and `Setting2` range sliders. See the other effect settings pages for gradients, colors and checkboxes.
 
 
-### Add Settings Site to the Navigation
-![image](https://user-images.githubusercontent.com/7833146/107124784-21735b00-68a6-11eb-8351-cba0cec3863f.png)
+### Add Custom Effect page to the sidebar:
+![image](https://user-images.githubusercontent.com/24798198/113499804-3a506380-9519-11eb-8c90-6522e1cb2e3e.png)
 
-Open `music_led_strip_control/server/libs/templates/nav/sidebar.html` and add a new `li` element:
+Open `music_led_strip_control/server/libs/app/base/templates/includes/sidebar.html` and add a new `li` element:
 ```html
-<li><a href="/effects/effect_custom">Custom</a></li>
+<li class="{{'active' if segment == 'effect_custom'}}"><a href="/effects/effect_custom">Custom Effect</a></li>
 ```
 
-Revision 2.0
+Revision 2.2

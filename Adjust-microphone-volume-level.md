@@ -17,3 +17,11 @@ This will record an audio file that you can play back:
 ```shell
 aplay --device=plughw:1,0 test.wav
 ```
+
+If your LED Strip flickers on music modes while no music is playing, adjust the **Minimum Volume Threshold** in **General Settings**:
+
+![image](https://user-images.githubusercontent.com/24798198/113499374-de381000-9515-11eb-885d-c206010eb8b3.png)
+
+Common values are 0.001 - 0.009.
+
+Revision 2.2
